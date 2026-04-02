@@ -18,9 +18,6 @@ export default function Home() {
   const [altura, setAltura] = useState(0);
 
   const [resultadoIMC, setResultadoIMC] = useState(0);
-  const [showModal, setShowModal] = useState(false);
-  const [paid, setPaid] = useState(false);
-  const [imcPendente, setImcPendente] = useState(0);
 
   function atualizarPeso(event) {
     setPeso(event.target.value);
@@ -33,21 +30,11 @@ export default function Home() {
   function calcularIMC() {
     const alturaMetros = altura / 100;
     const formula = peso / (alturaMetros * alturaMetros);
-    const resultado = Math.round(formula);
 
-    if (paid) {
-      setResultadoIMC(resultado);
-    } else {
-      setImcPendente(resultado);
-      setShowModal(true);
-    }
+    setResultadoIMC(Math.round(formula));
   }
 
-  function handlePaymentSuccess() {
-    setPaid(true);
-    setResultadoIMC(imcPendente);
-    setShowModal(false);
-  }
+  console.log("resultadoIMC: ", resultadoIMC);
   
 
   return (
