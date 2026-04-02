@@ -34,8 +34,11 @@ export default function Home() {
     setResultadoIMC(Math.round(formula));
   }
 
-  console.log("resultadoIMC: ", resultadoIMC);
-  
+  function resetIMC() {
+    setResultadoIMC(0);
+    setPeso(0);
+    setAltura(0);
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#1C181C] text-white">
@@ -98,6 +101,7 @@ export default function Home() {
             label="Peso (kg)"
             placeholder="Ex: 70"
             onChange={atualizarPeso}
+            value={peso}
           />
 
           {/* Altura */}
@@ -105,6 +109,7 @@ export default function Home() {
             label="Altura (cm)"
             placeholder="Ex: 175"
             onChange={atualizarAltura}
+            value={altura}
           />
 
           {/* Botoes */}
@@ -114,7 +119,7 @@ export default function Home() {
               Calcular
             </Button>
 
-            <Button>
+            <Button onClick={resetIMC}>
               <ArrowClockwiseIcon size={24} color="#fcfcfc" />
             </Button>
           </div>
