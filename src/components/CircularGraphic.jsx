@@ -1,6 +1,6 @@
 import React from 'react'
 
-function CircularGraphic() {
+function CircularGraphic({ imc = "-" }) {
     return (
         <div className="relative flex items-center justify-center mb-6">
             <svg width="180" height="180" viewBox="0 0 180 180">
@@ -26,7 +26,7 @@ function CircularGraphic() {
                 />
             </svg>
             <div className="absolute flex flex-col items-center">
-                <span className="text-2xl font-bold text-gray-400">—</span>
+                <span className="text-2xl font-bold text-gray-400">{imc}</span>
                 <span className="text-sm text-gray-500 mt-1">IMC</span>
             </div>
         </div>
